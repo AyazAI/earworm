@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;width:1200px;height:630px;background:#ffd23f;color:#1d1420;overflow:hidden;font-family:Unbounded}
+h1{position:absolute;left:64px;top:150px;margin:0;font-size:76px;letter-spacing:-.04em;line-height:1}p{position:absolute;left:66px;top:262px;width:440px;font-size:35px;line-height:1.25;letter-spacing:-.03em;margin:0}
+div{position:absolute;left:590px;top:80px;width:590px;height:470px;overflow:hidden}iframe{border:0;width:390px;height:900px;transform:scale(1.55);transform-origin:0 0;position:absolute;left:-10px;top:-105px}</style>
+<h1>Earworm</h1><p>An AI you download by ear, in 12 seconds of sound.</p><div><iframe src="../index.html"></iframe></div><script src="drawings.js"></script><script>
+async function setup() { const w = document.querySelector('iframe').contentWindow; const css = [...w.document.styleSheets[0].cssRules].find(r => r.cssText.startsWith('@font-face')).cssText;
+document.head.append(Object.assign(document.createElement('style'), { textContent: css })); await document.fonts.load('800 40px Unbounded'); const c = w.Earworm.film(); await w.Earworm.know(); w.Earworm.draw(DRAWINGS.cat); for (const id of ['say', 'note']) w.document.getElementById(id).style.visibility = 'hidden'; w.document.querySelector('header').style.visibility = w.document.querySelector('.pad').style.visibility = 'hidden';
+for (let i = 0; i < 60; i++) { c.now = 3 + i / 30; w.Earworm.frame(); } }</script>
